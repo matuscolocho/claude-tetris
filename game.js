@@ -199,6 +199,9 @@ function draw() {
     for (let c = 0; c < COLS; c++)
       drawBlock(ctx, c, r, board[r][c], BLOCK);
 
+  // on game over, current is the piece that didn't fit: it would overlap the board
+  if (gameOver) return;
+
   // ghost
   const gy = ghostY();
   for (let r = 0; r < current.shape.length; r++)
@@ -258,7 +261,8 @@ function loop(ts) {
     }
   }
   draw();
-  animId = requestAnimationFrame(loop);
+  // lockPiece() may have ended the game during this frame
+  if (!gameOver) animId = requestAnimationFrame(loop);
 }
 
 function init() {
