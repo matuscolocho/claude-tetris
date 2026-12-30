@@ -1,0 +1,158 @@
+/* Retro usa las variables de style.css. Neon ignora el tema claro/oscuro. */
+:root[data-skin="neon"] {
+  --bg: #000000;
+  --text: #f0f4ff;
+  --board-bg: #000000;
+  --border: #00b8d4;
+  --grid: #14202c;
+  --shadow: rgba(0, 240, 255, 0.35);
+  --label: #ff5cc8;
+  --value: #00f0ff;
+  --muted: #a8b4cc;
+  --kbd-bg: #0a0a18;
+  --kbd-border: #c840ff;
+  --kbd-text: #e6c8ff;
+  --overlay-bg: rgba(0, 0, 0, 0.82);
+  --danger: #ff4d70;
+  --btn-bg: #00f0ff;
+  --btn-bg-hover: #8cf8ff;
+  --btn-text: #000000;
+  --title-glow: 18px;
+}
+
+:root[data-skin="pastel"] {
+  --bg: #262333;
+  --text: #f3eefa;
+  --board-bg: #322e42;
+  --border: #554e6e;
+  --grid: #3d3850;
+  --shadow: rgba(0, 0, 0, 0.35);
+  --label: #b9aed2;
+  --value: #f7b8d0;
+  --muted: #c9c1da;
+  --kbd-bg: #443e59;
+  --kbd-border: #6a6188;
+  --kbd-text: #ece5f7;
+  --overlay-bg: rgba(38, 35, 51, 0.85);
+  --danger: #ffa3ad;
+  --btn-bg: #cdb4f0;
+  --btn-bg-hover: #decbf7;
+  --btn-text: #2a2438;
+  --title-glow: 0px;
+}
+
+:root[data-skin="pastel"][data-theme="light"] {
+  --bg: #fdf3f6;
+  --text: #4a3f5c;
+  --board-bg: #fffdfb;
+  --border: #e3cfdc;
+  --grid: #f3e8ee;
+  --shadow: rgba(150, 100, 140, 0.2);
+  --label: #7d6489;
+  --value: #a13d72;
+  --muted: #655873;
+  --kbd-bg: #f5e6f0;
+  --kbd-border: #d9bfd2;
+  --kbd-text: #594a68;
+  --overlay-bg: rgba(253, 243, 246, 0.85);
+  --danger: #b8324a;
+  --btn-bg: #7d58ad;
+  --btn-bg-hover: #6a4698;
+  --btn-text: #ffffff;
+  --title-glow: 0px;
+}
+
+:root[data-skin="pixel"] {
+  --bg: #14142b;
+  --text: #f8f8f0;
+  --board-bg: #08081a;
+  --border: #5858a0;
+  --grid: #1c1c3c;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --label: #a0a0d8;
+  --value: #f8d020;
+  --muted: #b8b8d0;
+  --kbd-bg: #2c2c58;
+  --kbd-border: #7070b8;
+  --kbd-text: #f0f0f8;
+  --overlay-bg: rgba(8, 8, 26, 0.88);
+  --danger: #ff6858;
+  --btn-bg: #f8d020;
+  --btn-bg-hover: #ffe468;
+  --btn-text: #14142b;
+  --title-glow: 0px;
+}
+
+:root[data-skin="pixel"][data-theme="light"] {
+  --bg: #efe6cc;
+  --text: #2c2418;
+  --board-bg: #fbf6e6;
+  --border: #8a7a58;
+  --grid: #ece2c8;
+  --shadow: rgba(80, 60, 20, 0.25);
+  --label: #6a5a38;
+  --value: #9c2c10;
+  --muted: #54482f;
+  --kbd-bg: #e0d4b0;
+  --kbd-border: #8a7a58;
+  --kbd-text: #3c3220;
+  --overlay-bg: rgba(239, 230, 204, 0.88);
+  --danger: #b01c10;
+  --btn-bg: #2c5820;
+  --btn-bg-hover: #3a702c;
+  --btn-text: #ffffff;
+  --title-glow: 0px;
+}
+
+/* ---- Selector de skin ---- */
+.skin-picker {
+  position: fixed;
+  top: 16px;
+  right: 112px; /* a la izquierda de #theme-toggle */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#skin-select {
+  background: var(--board-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#skin-select:hover {
+  border-color: var(--value);
+}
+
+#skin-select option {
+  background: var(--board-bg);
+  color: var(--text);
+}
+
+#theme-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#theme-toggle:disabled:hover {
+  border-color: var(--border);
+}
+
+/* Sin hueco junto al título: selector a la izquierda y juego por debajo */
+@media (max-width: 900px) {
+  .skin-picker {
+    left: 16px;
+    right: auto;
+  }
+
+  .wrapper {
+    padding-top: 64px;
+  }
+}

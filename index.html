@@ -5,9 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tetris</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="skins.css" />
+  <script src="skins.js"></script>
 </head>
 <body>
   <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a modo claro">☀ Claro</button>
+  <div class="skin-picker">
+    <label for="skin-select">Skin</label>
+    <select id="skin-select" autocomplete="off">
+      <option value="retro">Retro</option>
+      <option value="neon">Neon</option>
+      <option value="pastel">Pastel</option>
+      <option value="pixel">Pixel art</option>
+    </select>
+  </div>
   <div class="wrapper">
     <h1 class="title" aria-label="Tetris">
       <span style="--c:#00f0f0">T</span><span style="--c:#f0a000">E</span><span style="--c:#f0f000">T</span><span style="--c:#00f000">R</span><span style="--c:#a000f0">I</span><span style="--c:#f00000">S</span>

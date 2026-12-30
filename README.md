@@ -36,6 +36,7 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - Tablero de **10 × 20** celdas.
 - Las **7 piezas estándar** (I, O, T, S, Z, J, L) con colores diferenciados.
 - Una **pieza reto**, la tuerca: un anillo de 3 × 3 con el centro vacío.
+- **Skins** seleccionables (Retro, Neon, Pastel y Pixel art) que cambian bloques y página al instante; la elección se guarda en `localStorage`.
 - **Rotación** con _wall kicks_ básicos (pequeños desplazamientos para que la pieza pueda rotar pegada a la pared).
 - **Soft drop** (bajada acelerada) y **hard drop** (caída instantánea).
 - **Pieza fantasma** (_ghost piece_): muestra dónde aterrizará la pieza actual.
@@ -91,7 +92,7 @@ Después abre `http://localhost:8000` en el navegador.
 
 ## Cómo funciona
 
-El juego se compone de tres archivos que cooperan:
+Los archivos principales del juego son:
 
 ### 1. `index.html`
 
@@ -158,6 +159,8 @@ Cuando una pieza recién generada ya colisiona al aparecer (`spawn`), se dispara
 ```
 03-tetris/
 ├── index.html      # Estructura del DOM y canvas
+├── skins.js        # Paletas y dibujo de bloques de cada skin (objeto global `Skins`)
+├── skins.css       # Variables de color de cada skin y estilos del selector
 ├── style.css       # Estilos del juego (tema oscuro por defecto y tema claro vía `data-theme="light"`)
 ├── game.js         # Toda la lógica del Tetris (~300 líneas)
 └── README.md

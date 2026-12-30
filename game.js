@@ -163,16 +163,7 @@ function updateHUD() {
 }
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
-  if (!colorIndex) return;
-  const light = document.documentElement.dataset.theme === 'light';
-  const color = (light && LIGHT_COLORS[colorIndex]) || COLORS[colorIndex];
-  context.globalAlpha = alpha ?? 1;
-  context.fillStyle = color;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-  // highlight
-  context.fillStyle = 'rgba(255,255,255,0.12)';
-  context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
-  context.globalAlpha = 1;
+  Skins.drawBlock(context, x, y, colorIndex, size, alpha);
 }
 
 function drawGrid() {
