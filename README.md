@@ -99,9 +99,9 @@ Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
 - Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
-- Un overlay para los estados **PAUSA** y **GAME OVER**.
-
 - Un menú de **PAUSA** y un overlay de **GAME OVER**.
+
+### 2. `style.css`
 
 Aporta el aspecto visual con estética _dark / retro arcade_: fondo oscuro, tipografía monoespaciada para los marcadores y _backdrop blur_ en los overlays. Incluye un botón para alternar entre modo oscuro (por defecto) y modo claro.
 
