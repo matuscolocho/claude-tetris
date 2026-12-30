@@ -99,6 +99,10 @@ function merge() {
         board[current.y + r][current.x + c] = current.shape[r][c];
 }
 
+function dropIntervalFor(lvl) {
+  return Math.max(100, 1000 - (lvl - 1) * 90);
+}
+
 function clearLines() {
   let cleared = 0;
   for (let r = ROWS - 1; r >= 0; r--) {
@@ -112,8 +116,8 @@ function clearLines() {
   if (cleared) {
     lines += cleared;
     score += (LINE_SCORES[cleared] || 0) * level;
-    level = Math.floor(lines / 10) + 1;
-    dropInterval = Math.max(100, 1000 - (level - 1) * 90);
+    level = startLevel + Math.floor(lines / 10);
+    dropInterval = dropIntervalFor(level);
     updateHUD();
   }
 }
@@ -239,16 +243,54 @@ function endGame() {
 function togglePause() {
   if (gameOver) return;
   paused = !paused;
+  cancelAnimationFrame(animId);
   if (!paused) {
+    closePauseMenu();
     lastTime = performance.now();
     loop(lastTime);
   } else {
-    cancelAnimationFrame(animId);
-    overlayTitle.textContent = 'PAUSA';
-    overlayScore.textContent = '';
-    overlay.classList.remove('hidden');
+    pauseMenu.classList.remove('hidden');
+    showPauseControls(false);
+    resumeBtn.focus();
   }
 }
+
+const pauseMenu = document.getElementById('pause-menu');
+const pauseMain = document.getElementById('pause-main');
+const pauseControls = document.getElementById('pause-controls');
+const resumeBtn = document.getElementById('resume-btn');
+const pauseControlsBtn = document.getElementById('pause-controls-btn');
+const pauseBackBtn = document.getElementById('pause-back-btn');
+const levelSelect = document.getElementById('level-select');
+
+let startLevel; // nivel inicial de la partida en curso; el selector solo afecta a la próxima
+const blockedKeys = new Set(); // teclas pulsadas en pausa, ignoradas hasta soltarlas
+
+function showPauseControls(show) {
+  pauseMain.hidden = show;
+  pauseControls.hidden = !show;
+}
+
+function backToPauseMenu() {
+  showPauseControls(false);
+  pauseControlsBtn.focus();
+}
+
+function closePauseMenu() {
+  pauseMenu.classList.add('hidden');
+  if (pauseMenu.contains(document.activeElement)) document.activeElement.blur();
+}
+
+resumeBtn.addEventListener('click', togglePause);
+document.getElementById('pause-restart-btn').addEventListener('click', () => {
+  closePauseMenu();
+  init();
+});
+pauseControlsBtn.addEventListener('click', () => {
+  showPauseControls(true);
+  pauseBackBtn.focus();
+});
+pauseBackBtn.addEventListener('click', backToPauseMenu);
 
 function loop(ts) {
   const dt = ts - lastTime;
@@ -271,10 +313,11 @@ function init() {
   board = createBoard();
   score = 0;
   lines = 0;
-  level = 1;
+  startLevel = Number(levelSelect.value);
+  level = startLevel;
   paused = false;
   gameOver = false;
-  dropInterval = 1000;
+  dropInterval = dropIntervalFor(level);
   dropAccum = 0;
   lastTime = performance.now();
   next = randomPiece();
@@ -286,8 +329,21 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.code === 'KeyP') { togglePause(); return; }
-  if (paused || gameOver) return;
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    if (e.repeat) return;
+    if (e.code === 'Escape' && paused && !pauseControls.hidden) backToPauseMenu();
+    else togglePause();
+    return;
+  }
+  if (paused) {
+    blockedKeys.add(e.code);
+    // Enter mantenido activaría un botón tras otro
+    if (e.repeat && e.code === 'Enter') e.preventDefault();
+    return;
+  }
+  if (gameOver) return;
+  if (!e.repeat) blockedKeys.delete(e.code);
+  if (blockedKeys.has(e.code)) { e.preventDefault(); return; }
   switch (e.code) {
     case 'ArrowLeft':
       if (!collide(current.shape, current.x - 1, current.y)) current.x--;
