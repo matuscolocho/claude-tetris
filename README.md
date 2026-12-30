@@ -92,7 +92,7 @@ Después abre `http://localhost:8000` en el navegador.
 
 ## Cómo funciona
 
-El juego se compone de tres archivos que cooperan:
+Los archivos principales del juego son:
 
 ### 1. `index.html`
 
